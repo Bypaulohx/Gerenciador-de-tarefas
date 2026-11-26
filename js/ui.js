@@ -110,9 +110,10 @@ window.TasksApp = window.TasksApp || {};
         const { total, done, visible } = stats;
         const percent = total ? Math.round((done / total) * 100) : 0;
         const noun = total === 1 ? 'tarefa' : 'tarefas';
+        const doneLabel = total === 1 ? 'tarefa concluída' : 'tarefas concluídas';
 
         elements.count.textContent = visible === total ? `${total} ${noun}` : `${visible} de ${total} ${noun}`;
-        elements.summary.textContent = total ? `${done} de ${total} ${noun} concluídas` : 'Nenhuma tarefa cadastrada';
+        elements.summary.textContent = total ? `${done} de ${total} ${doneLabel}` : 'Nenhuma tarefa cadastrada';
         elements.progress.setAttribute('aria-valuenow', String(percent));
         elements.progressBar.style.width = `${percent}%`;
     }
